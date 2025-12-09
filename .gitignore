@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+venv/
+VENV/
+.env/
+.env.local
+.venv/
+*/venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# FastAPI / build files
+dist/
+build/
+*.log
+
+# Pytest / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Mongo / database backups
+*.bson
+*.gz

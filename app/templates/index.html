@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Desktop Valuation – Global Property Value Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 5px;
+        color: #222;
+        font-weight: 600;
+    }
+
+    .progress-bar {
+        display: flex;
+        margin-bottom: 25px;
+        font-size: 14px;
+        justify-content: space-between;
+    }
+
+    .step-indicator {
+        width: 32%;
+        padding: 12px;
+        background: #ddd;
+        text-align: center;
+        border-radius: 8px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    .active-step {
+        background: #007bff;
+        color: white;
+    }
+
+    .step {
+        display: none;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #007bff;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+
+    .nav-btns {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #successMessage {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        padding: 15px;
+        margin-top: 25px;
+        border-radius: 8px;
+        font-size: 16px;
+        border-left: 5px solid #28a745;
+    }
+
+    .output-box {
+        margin-top: 25px;
+        background: #111;
+        color: #0f0;
+        padding: 20px;
+        border-radius: 8px;
+        height: 160px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌍 Desktop Valuation – Property Value Form</h2>
+    <p>Fill the 3-step form to generate your valuation report.</p>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar">
+        <div id="p1" class="step-indicator active-step">1. Property Info</div>
+        <div id="p2" class="step-indicator">2. Property Details</div>
+        <div id="p3" class="step-indicator">3. Contact Info</div>
+    </div>
+
+    <form id="valuationForm">
+
+        <!-- STEP 1 -->
+        <div id="step1" class="step" style="display:block;">
+            <h3>Step 1 — Property Information</h3>
+
+            <label>Country</label>
+            <input type="text" name="country" required>
+
+            <label>City / Location</label>
+            <input type="text" name="city_location" required>
+
+            <label>Full Property Address</label>
+            <textarea name="full_address" required></textarea>
+
+            <label>Property Type</label>
+            <select name="property_type" required>
+                <option>House</option>
+                <option>Apartment</option>
+                <option>Commercial</option>
+                <option>Industrial</option>
+                <option>Shop</option>
+                <option>Open Land</option>
+            </select>
+
+            <div class="nav-btns">
+                <div></div>
+                <button type="button" id="next1">Next →</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="step">
+            <h3>Step 2 — Property Details</h3>
+
+            <label>Land Area (with unit)</label>
+            <input type="text" name="land_area" required>
+
+            <label>Built-up / Floor Area (optional)</label>
+            <input type="text" name="built_up_area">
+
+            <label>Year Built (optional)</label>
+            <input type="text" name="year_built">
+
+            <label>Purpose of Valuation</label>
+            <select name="purpose_of_valuation" required>
+                <option>Buying</option>
+                <option>Selling</option>
+                <option>Bank Loan</option>
+                <option>Refinance</option>
+                <option>Investment</option>
+                <option>Other</option>
+            </select>
+
+            <label>Estimated Market Value (optional)</label>
+            <input type="text" name="estimated_market_value">
+
+            <div class="nav-btns">
+                <button type="button" id="prev2">← Back</button>
+                <button type="button" id="next2">Next →</button>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="step">
+            <h3>Step 3 — Contact Information</h3>
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Contact Number</label>
+            <input type="text" name="contact_number" required>
+
+            <label>Upload Document / Image (optional)</label>
+            <input type="file" name="attachment">
+
+            <div class="nav-btns">
+                <button type="button" id="prev3">← Back</button>
+                <button type="submit" id="submitBtn">Generate My Valuation Report</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- SUCCESS BOX -->
+    <div id="successMessage"></div>
+
+    <!-- OUTPUT SECTIONS -->
+    <h3>Response:</h3>
+    <div id="responseOutput" class="output-box"></div>
+
+    <h3>Logs:</h3>
+    <div id="logOutput" class="output-box"></div>
+
+</div>
+
+<script>
+    // STEP NAVIGATION
+    const steps = [1, 2, 3];
+    let currentStep = 1;
+
+    function showStep(step) {
+        steps.forEach(s => {
+            document.getElementById(`step${s}`).style.display = "none";
+            document.getElementById(`p${s}`).classList.remove("active-step");
+        });
+        document.getElementById(`step${step}`).style.display = "block";
+        document.getElementById(`p${step}`).classList.add("active-step");
+        currentStep = step;
+    }
+
+    document.getElementById("next1").onclick = () => showStep(2);
+    document.getElementById("next2").onclick = () => showStep(3);
+    document.getElementById("prev2").onclick = () => showStep(1);
+    document.getElementById("prev3").onclick = () => showStep(2);
+
+    // SUBMIT HANDLER
+    document.getElementById("valuationForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        const logBox = document.getElementById("logOutput");
+        const responseBox = document.getElementById("responseOutput");
+        const successBox = document.getElementById("successMessage");
+
+        logBox.textContent = "";
+        responseBox.textContent = "";
+        successBox.style.display = "none";
+
+        const log = msg => logBox.textContent += msg + "\n";
+
+        log("Preparing request...");
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/valuations/create", {
+                method: "POST",
+                body: formData
+            });
+
+            log(`Status: ${response.status}`);
+
+            let data = {};
+            try {
+                data = await response.json();
+            } catch {
+                log("Backend did not return JSON. Showing raw response:");
+                log(await response.text());
+                return;
+            }
+
+            responseBox.textContent = JSON.stringify(data, null, 2);
+
+            // SUCCESS MESSAGE
+            const email = formData.get("email");
+            successBox.innerHTML = `
+                ✅ <strong>Your valuation report is ready!</strong><br>
+                📩 We have emailed your PDF report to: <b>${email}</b><br>
+                Please check your inbox (and spam folder if not found).
+            `;
+            successBox.style.display = "block";
+
+            alert(`Your valuation report has been sent to ${email}.`);
+
+        } catch (err) {
+            log("Error: " + err.message);
+        }
+
+        log("Request finished.");
+    });
+</script>
+
+</body>
+</html>
+    
